@@ -1,4 +1,4 @@
-#
+﻿#
 # Manifeste de module pour le module ��PSGet_RandomPasswordModule��
 #
 # Généré par : VR
@@ -12,7 +12,7 @@
 RootModule = 'RandomPasswordModule'
 
 # Numéro de version de ce module.
-ModuleVersion = '1.2.0'
+ModuleVersion = '2.0.0'
 
 # éditions PS prises en charge
 # CompatiblePSEditions = @()

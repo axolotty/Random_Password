@@ -4,17 +4,16 @@
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?style=for-the-badge)
 ![Licence](https://img.shields.io/badge/Licence-MIT-green?style=for-the-badge)
 
-Module PowerShell de génération de mots de passe aléatoires sécurisés. Le mot de passe généré est automatiquement copié dans le presse-papier pour une utilisation immédiate. Inclut un raccourci Windows pour un accès rapide.
+Module PowerShell de génération de mots de passe aléatoires sécurisés. Le mot de passe généré est automatiquement copié dans le presse-papiers pour une utilisation immédiate. Inclut un raccourci Windows pour un accès rapide.
 
 ---
 
 ## Fonctionnalités
 
-- Génération de mots de passe aléatoires et sécurisés
-- Copie automatique dans le presse-papier
-- Installable comme module PowerShell réutilisable
-- Paramétrable : longueur, caractères spéciaux, chiffres, majuscules
-- Raccourci Windows fourni pour un lancement rapide
+- Tirage cryptographique (`RandomNumberGenerator`) et caractères mélangés
+- Nombre exact de majuscules, chiffres et caractères spéciaux
+- Copie automatique dans le presse-papiers
+- Aucun module externe
 
 ---
 
@@ -27,47 +26,27 @@ Module PowerShell de génération de mots de passe aléatoires sécurisés. Le m
 
 ## Installation
 
-Lancer le fichier batch fourni (en tant qu'administrateur si nécessaire) :
+Lancer `RandomPasswordModule.bat`. Il demande les droits administrateur, puis installe le module dans `C:\Program Files\WindowsPowerShell\Modules\`. Si la politique d'exécution bloque les modules, il la passe à `RemoteSigned`.
 
-```
-RandomPasswordModule.bat
-```
-
-Ce script installe le module PowerShell dans le dossier `Documents\WindowsPowerShell\Modules\`.
-
-> Accepter les demandes d'autorisation PowerShell lors de l'installation.
+> **Depuis la version 1 :** la ligne `Import-Module RandomPasswordModule` ajoutée au profil PowerShell et le module `ClipboardText` ne servent plus.
 
 ---
 
 ## Utilisation
 
-Une fois le module installé, générer un mot de passe depuis PowerShell :
-
 ```powershell
-Import-Module RandomPasswordModule
-Get-RandomPassword
+New-RandomPassword
+New-RandomPassword -Length 20 -SpecialCharacters 0
 ```
-
-Le mot de passe est affiché dans la console **et copié dans le presse-papier**.
-
-Ou utiliser directement le raccourci `Mot de passe aléatoire.lnk` depuis le bureau ou l'explorateur.
-
----
-
-## Paramètres
 
 | Paramètre | Défaut | Description |
 |-----------|--------|-------------|
-| `-Length` | 16 | Longueur du mot de passe |
-| `-Uppercase` | `$true` | Inclure des majuscules |
-| `-Digits` | `$true` | Inclure des chiffres |
-| `-Symbols` | `$true` | Inclure des caractères spéciaux |
+| `-Length` | 16 | Longueur totale, complétée par des minuscules |
+| `-Uppercase` | 3 | Nombre de majuscules |
+| `-Digits` | 3 | Nombre de chiffres |
+| `-SpecialCharacters` | 2 | Nombre de caractères spéciaux |
 
-Exemple :
-
-```powershell
-Get-RandomPassword -Length 20 -Symbols $false
-```
+Une valeur à `0` exclut ce type de caractère.
 
 ---
 
@@ -84,4 +63,4 @@ Get-RandomPassword -Length 20 -Symbols $false
 
 ## Licence
 
-MIT © Axolotty
+[MIT](LICENSE) © Axolotty
